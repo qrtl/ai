@@ -1,0 +1,14 @@
+id,name,model_id,group_id/id,operation,domain
+mcp_server_rule_admin,Mcp Server: all (admin),mcp.server,base.group_system,crud,
+mcp_server_rule_user,Mcp Server: servers of own keys,mcp.server,base.group_user,r,"[('key_ids.user_id', '=', user.id)]"
+mcp_server_rule_user_oauth,Mcp Server: servers of own OAuth connections,mcp.server,base.group_user,r,"[('oauth_token_ids.user_id', '=', user.id)]"
+mcp_server_key_rule_admin,Mcp Server Key: all (admin),mcp.server.key,base.group_system,crud,
+mcp_server_key_rule_user,Mcp Server Key: own keys,mcp.server.key,base.group_user,r,"[('user_id', '=', user.id)]"
+access_mcp_server_key_add,access_mcp_server_key_add,mcp.server.key.add,base.group_system,crud,
+access_mcp_server_log,access_mcp_server_log,mcp.server.log,base.group_system,r,
+access_mcp_server_approval,access_mcp_server_approval,mcp.server.approval,base.group_system,rd,
+mcp_oauth_client_rule_admin,Mcp OAuth Client: all (admin),mcp.oauth.client,base.group_system,crud,
+mcp_oauth_client_rule_user,Mcp OAuth Client: approved ones,mcp.oauth.client,base.group_user,r,"[('state', '=', 'approved')]"
+mcp_oauth_token_rule_admin,Mcp OAuth Connection: all (admin),mcp.oauth.token,base.group_system,rud,
+mcp_oauth_token_rule_user,Mcp OAuth Connection: own connections,mcp.oauth.token,base.group_user,r,"[('user_id', '=', user.id)]"
+access_mcp_oauth_code,access_mcp_oauth_code,mcp.oauth.code,base.group_system,r,
