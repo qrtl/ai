@@ -5,7 +5,7 @@
 {
     "name": "Ai Tool Orm",
     "summary": """AI tools to find, read and change Odoo records""",
-    "version": "19.0.1.1.0",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": "Dixmit,ForgeFlow,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/ai",
@@ -13,11 +13,11 @@
         "ai_tool",
     ],
     "data": [
-        "security/ir.model.access.csv",
         "data/ai_tool_data.xml",
         "data/ai_tool_orm_restriction_data.xml",
         "views/ai_tool_orm_restriction_views.xml",
         "views/ir_model_views.xml",
         "views/ai_tool_views.xml",
+        "security/ir.access.csv",
     ],
 }

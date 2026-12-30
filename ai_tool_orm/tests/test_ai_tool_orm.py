@@ -74,7 +74,7 @@ class TestAiToolOrm(TransactionCase):
     def test_default_restrictions(self):
         restrictions = self.env["ai.tool.orm.restriction"]
         self.assertEqual(restrictions._model_level("ir.config_parameter"), "none")
-        self.assertEqual(restrictions._model_level("ir.rule"), "read")
+        self.assertEqual(restrictions._model_level("ir.access"), "read")
         self.assertEqual(restrictions._model_level("res.partner"), "full")
         self.assertEqual(restrictions._field_level("res.users", "group_ids"), "read")
         self.assertEqual(restrictions._field_level("res.users", "login"), "full")
@@ -154,7 +154,7 @@ class TestAiToolOrm(TransactionCase):
         self.assertIn("contact", result["fields"][0]["values"])
 
     def test_describe_model_operations_of_a_restricted_model(self):
-        result = self.call("describe_model", model="ir.rule")
+        result = self.call("describe_model", model="ir.access")
         self.assertEqual(
             result["operations"],
             {"read": True, "create": False, "write": False, "unlink": False},
@@ -402,7 +402,7 @@ class TestAiToolOrm(TransactionCase):
                     "name": "Orm Created",
                     "country_id": self.country.id,
                     "category_id": categories.ids,
-                    "is_company": True,
+                    "employee": True,
                     "comment": None,
                 }
             ],
@@ -411,7 +411,7 @@ class TestAiToolOrm(TransactionCase):
         self.assertEqual(created.name, "Orm Created")
         self.assertEqual(created.country_id, self.country)
         self.assertEqual(created.category_id, categories)
-        self.assertTrue(created.is_company)
+        self.assertTrue(created.employee)
 
     def test_create_refuses_what_is_not_valid(self):
         wrong = [
@@ -562,7 +562,7 @@ class TestAiToolOrm(TransactionCase):
 
     def test_cannot_write_system_models(self):
         for model, values in (
-            ("ir.rule", {"name": "x"}),
+            ("ir.access", {"name": "x"}),
             ("ir.config_parameter", {"key": "x", "value": "y"}),
             ("ir.actions.server", {"name": "x"}),
         ):

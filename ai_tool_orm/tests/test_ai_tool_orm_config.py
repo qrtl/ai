@@ -21,10 +21,10 @@ class TestAiToolOrmConfig(TransactionCase):
             cls.env, login="orm_cfg_plain", groups="base.group_user"
         )
         cls.company = cls.env["res.partner"].create(
-            {"name": "Cfg Company", "is_company": True, "city": "Girona", "vat": "ESA1"}
+            {"name": "Cfg Company", "city": "Girona", "vat": "ESA1"}
         )
         cls.person = cls.env["res.partner"].create(
-            {"name": "Cfg Person", "is_company": False, "city": "Vic", "vat": "ESB2"}
+            {"name": "Cfg Person", "city": "Vic"}
         )
         cls.names = ["name", "email", "city", "is_company", "country_id", "type"]
 

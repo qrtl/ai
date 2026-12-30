@@ -4,7 +4,7 @@
 
 import re
 
-from odoo import api, fields, models, tools
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 # Fields with these words in their name are never offered, whatever the person may
@@ -58,19 +58,19 @@ class AiToolOrmRestriction(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache()
         return super().create(vals_list)
 
     def write(self, vals):
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache()
         return super().write(vals)
 
     def unlink(self):
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache()
         return super().unlink()
 
     @api.model
-    @tools.ormcache("model_name")
+    @api.ormcache("model_name")
     def _levels(self, model_name):
         """``(level of the model, {field: level})`` for a model."""
         restrictions = self.sudo().search([("model_name", "=", model_name)])

@@ -29,16 +29,8 @@
         <field name="level">none</field>
         <field name="note">Where API keys are made.</field>
     </record>
-    <record id="ai_tool_orm_restriction_ir_rule" model="ai.tool.orm.restriction">
-        <field name="model_id" ref="base.model_ir_rule" />
-        <field name="level">read</field>
-        <field name="note">The AI must not change who can see what.</field>
-    </record>
-    <record
-        id="ai_tool_orm_restriction_ir_model_access"
-        model="ai.tool.orm.restriction"
-    >
-        <field name="model_id" ref="base.model_ir_model_access" />
+    <record id="ai_tool_orm_restriction_ir_access" model="ai.tool.orm.restriction">
+        <field name="model_id" ref="base.model_ir_access" />
         <field name="level">read</field>
         <field name="note">The AI must not change who can see what.</field>
     </record>
